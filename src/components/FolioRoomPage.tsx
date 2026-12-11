@@ -35,9 +35,6 @@ import {
 interface FolioRoomPageProps {
   active: boolean;
   reducedMotion: boolean;
-  onNavigateHome: () => void;
-  onNavigateFavCam: () => void;
-  onNavigateFavSong: () => void;
 }
 
 interface FlyCloneState {
@@ -81,9 +78,6 @@ function highlightMatch(text: string, query: string): ReactNode {
 export function FolioRoomPage({
   active,
   reducedMotion,
-  onNavigateHome,
-  onNavigateFavCam,
-  onNavigateFavSong,
 }: FolioRoomPageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const bookRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -647,14 +641,16 @@ export function FolioRoomPage({
           let tx = pt.x;
           let ty = pt.y;
           let ts = 1;
+          let to = 1;
 
-          // Top clearance: books crossing near top-center rise up to clear wordmark/search and shrink 25%
+          // Top clearance: books crossing near top-center rise up and fade behind the menu/wordmark/search
           const distFromCenterX = Math.abs(tx - d.vw * 0.5);
-          if (ty < d.vh * 0.48 && distFromCenterX < d.vw * 0.2) {
-            const norm = 1 - distFromCenterX / (d.vw * 0.2);
+          if (ty < d.vh * 0.48 && distFromCenterX < d.vw * 0.22) {
+            const norm = 1 - distFromCenterX / (d.vw * 0.22);
             const smooth = norm * norm * (3 - 2 * norm);
-            ty -= (0.17 * d.vh + 0.35 * d.bh) * smooth;
+            ty -= (0.24 * d.vh + 0.45 * d.bh) * smooth;
             ts *= 1 - 0.25 * smooth;
+            to = Math.max(0, 1 - smooth * 1.45);
           }
 
           // Depth parallax
@@ -698,7 +694,7 @@ export function FolioRoomPage({
             ry: s.reducedMotion ? 0 : (p.mx - 0.5) * 22,
             rz: isHovered ? baseRz * 0.45 : baseRz,
             s: isHovered ? ts * 1.07 : ts,
-            o: 1,
+            o: to,
             open: isHovered ? 0.06 : 0,
           };
         }
@@ -1006,19 +1002,6 @@ export function FolioRoomPage({
         {/* Top Bar */}
         <header className="fr-topbar">
           <div className="fr-top-left">
-            <nav className="fr-site-nav" aria-label="Site navigation">
-              <button type="button" onClick={onNavigateHome}>
-                HOME
-              </button>
-              <span aria-hidden="true">/</span>
-              <button type="button" onClick={onNavigateFavSong}>
-                FAV SONG
-              </button>
-              <span aria-hidden="true">/</span>
-              <button type="button" onClick={onNavigateFavCam}>
-                FAV CAM
-              </button>
-            </nav>
             <div className="fr-counter">2,400 books · 186 curators</div>
           </div>
 

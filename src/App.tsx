@@ -78,7 +78,7 @@ function getInitialPage(): 0 | 1 | 2 | 3 {
     window.location.hash === '#folio-room' ||
     window.location.hash === '#folio'
   ) {
-    return 3;
+    return 1;
   }
   if (page === 'favcam' || window.location.hash === '#fav-cam') {
     return 2;
@@ -89,7 +89,7 @@ function getInitialPage(): 0 | 1 | 2 | 3 {
     window.location.hash === '#fav-song' ||
     window.location.hash === '#record-wall'
   ) {
-    return 1;
+    return 3;
   }
   return 0;
 }
@@ -476,7 +476,7 @@ export default function App() {
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && activePageRef.current === 0) {
+      if (e.key === 'Escape') {
         setActiveSpec(null);
         return;
       }
@@ -672,7 +672,7 @@ export default function App() {
 
       if (item.action === 'page-books') {
         setActiveSpec(null);
-        goToPage(3, true);
+        goToPage(1, true);
         return;
       }
 
@@ -684,7 +684,7 @@ export default function App() {
 
       if (item.action === 'page-favsong') {
         setActiveSpec(null);
-        goToPage(1, true);
+        goToPage(3, true);
         return;
       }
 
@@ -729,19 +729,20 @@ export default function App() {
 
   return (
     <div
-      className="page-deck"
+      className={`page-deck tier-${layout.tier}`}
       data-page={
         activePage === 0
           ? 'mons'
           : activePage === 1
-            ? 'favsong'
+            ? 'idealbooks'
             : activePage === 2
               ? 'favcam'
-              : 'idealbooks'
+              : 'favsong'
       }
     >
+      {/* Page 1: HOME — MONS rain shell hero */}
       <div
-        className={`page-slide page-slide-mons${activePage !== 0 ? ' is-above' : ''}`}
+        className={`page-slide page-slide-mons${activePage > 0 ? ' is-above' : ''}`}
       >
         <main
           id="stage"
@@ -902,7 +903,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* 5.7 Viewport HUD: Logo & Nav */}
+      {/* 5.7 Viewport HUD: Logo */}
       <header>
         <a
           href="./"
@@ -918,30 +919,6 @@ export default function App() {
           <span className="logo-bar" aria-hidden="true" />
           <span className="logo-bar" aria-hidden="true" />
         </a>
-
-        <nav
-          className={`hud-nav rv rv-fade-only${isRevealed(1) ? ' rv-in' : ''}`}
-          aria-label="Primary navigation"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isCurrent =
-              (item.id === 'home' && activePage === 0) ||
-              (item.id === 'ideal-books' && activePage === 3) ||
-              (item.id === 'fav-cam' && activePage === 2) ||
-              (item.id === 'fav-song' && activePage === 1);
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={isCurrent ? 'is-active' : undefined}
-                aria-current={isCurrent ? 'page' : undefined}
-                onClick={(e) => handleNavClick(item, e)}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
       </header>
 
       {/* Keyboard-accessible hidden skip controls for all 5 kit hotspots */}
@@ -1043,7 +1020,7 @@ export default function App() {
           <button
             type="button"
             className="hint-scroll-btn"
-            aria-label="Scroll to Record Wall page"
+            aria-label="Scroll to Ideal Books page"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
@@ -1054,32 +1031,22 @@ export default function App() {
           </button>
         </div>
       </div>
-
-      {/* 5.10 Spec card */}
-      <SpecOverlay
-        activeSpec={activeSpec}
-        viewport={viewport}
-        onCloseSpec={() => setActiveSpec(null)}
-      />
         </main>
       </div>
 
-      {/* Page 2: Record Wall living-room vinyl shelf (Fav Song) */}
+      {/* Page 2: IDEAL BOOKS — FOLIO ROOM 3D book-orbit hero */}
       <div
         className={`page-slide page-slide-folio${
-          activePage === 0 ? ' is-below' : activePage > 1 ? ' is-above' : ''
+          activePage < 1 ? ' is-below' : activePage > 1 ? ' is-above' : ''
         }`}
       >
-        <RecordWallPage
+        <FolioRoomPage
           active={activePage === 1}
           reducedMotion={reducedMotion}
-          onNavigateHome={() => goToPage(0, true)}
-          onNavigateBooks={() => goToPage(3, true)}
-          onNavigateFavCam={() => goToPage(2, true)}
         />
       </div>
 
-      {/* Page 3: APERTURE ROW vintage camera shop (Fav Cam) */}
+      {/* Page 3: FAV CAM — APERTURE ROW vintage camera shop */}
       <div
         className={`page-slide page-slide-favcam${
           activePage < 2 ? ' is-below' : activePage > 2 ? ' is-above' : ''
@@ -1089,23 +1056,54 @@ export default function App() {
           active={activePage === 2}
           reducedMotion={reducedMotion}
           onNavigateHome={() => goToPage(0, true)}
-          onNavigateBooks={() => goToPage(3, true)}
-          onNavigateFavSong={() => goToPage(1, true)}
+          onNavigateBooks={() => goToPage(1, true)}
+          onNavigateFavSong={() => goToPage(3, true)}
         />
       </div>
 
-      {/* Page 4: FOLIO ROOM 3D book-orbit hero (Ideal Books) */}
+      {/* Page 4: FAV SONG — Record Wall living-room vinyl shelf */}
       <div
-        className={`page-slide page-slide-favsong${activePage !== 3 ? ' is-below' : ''}`}
+        className={`page-slide page-slide-favsong${activePage < 3 ? ' is-below' : ''}`}
       >
-        <FolioRoomPage
+        <RecordWallPage
           active={activePage === 3}
           reducedMotion={reducedMotion}
           onNavigateHome={() => goToPage(0, true)}
-          onNavigateFavCam={() => goToPage(2, true)}
-          onNavigateFavSong={() => goToPage(1, true)}
         />
       </div>
+
+      {/* Persistent Home Menu Bar (same style & position across every page) */}
+      <nav
+        className={`hud-nav rv rv-fade-only${isRevealed(1) ? ' rv-in' : ''}`}
+        aria-label="Primary navigation"
+        onPointerDown={(e) => e.stopPropagation()}
+      >
+        {NAV_ITEMS.map((item) => {
+          const isCurrent =
+            (item.id === 'home' && activePage === 0) ||
+            (item.id === 'ideal-books' && activePage === 1) ||
+            (item.id === 'fav-cam' && activePage === 2) ||
+            (item.id === 'fav-song' && activePage === 3);
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={isCurrent ? 'is-active' : undefined}
+              aria-current={isCurrent ? 'page' : undefined}
+              onClick={(e) => handleNavClick(item, e)}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      {/* Shared Spec Overlay (available for Journey / Contact from any page) */}
+      <SpecOverlay
+        activeSpec={activeSpec}
+        viewport={viewport}
+        onCloseSpec={() => setActiveSpec(null)}
+      />
 
       {/* 7. Opening sequence loader */}
       <Loader visible={loaderVisible} barPhase={barPhase} wiping={wiping} />

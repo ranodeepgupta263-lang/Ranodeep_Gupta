@@ -869,62 +869,27 @@ export function AperturePage({
           </span>
         </a>
 
-        <nav className="ar-nav" aria-label="Aperture Row navigation">
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHome();
-            }}
-          >
-            HOME
-          </a>
-          <a
-            href="#ideal-books"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateBooks();
-            }}
-          >
-            IDEAL BOOKS
-          </a>
-          <a
-            href="#fav-song"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateFavSong();
-            }}
-          >
-            FAV SONG
-          </a>
-          <a
-            href="#ar-bench"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('ar-bench');
-            }}
-          >
-            THE BENCH
-          </a>
-          <a
-            href="#ar-catalog"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('ar-catalog');
-            }}
-          >
-            CATALOG
-          </a>
-        </nav>
-
         <div className="ar-header-actions">
-          <button
-            type="button"
-            className="ar-home-pill-mobile"
-            onClick={onNavigateHome}
-          >
-            HOME
-          </button>
+          <nav className="ar-section-nav" aria-label="Aperture Row sections">
+            <a
+              href="#ar-bench"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('ar-bench');
+              }}
+            >
+              THE BENCH
+            </a>
+            <a
+              href="#ar-catalog"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('ar-catalog');
+              }}
+            >
+              CATALOG
+            </a>
+          </nav>
 
           <div className="ar-cart-wrap">
             <button

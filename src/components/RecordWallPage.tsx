@@ -35,8 +35,6 @@ interface RecordWallPageProps {
   active: boolean;
   reducedMotion: boolean;
   onNavigateHome: () => void;
-  onNavigateBooks: () => void;
-  onNavigateFavCam: () => void;
 }
 
 type PullPhase = 'idle' | 'unfolding' | 'open' | 'closing-retract' | 'closing-fold';
@@ -45,8 +43,6 @@ export function RecordWallPage({
   active,
   reducedMotion,
   onNavigateHome,
-  onNavigateBooks,
-  onNavigateFavCam,
 }: RecordWallPageProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<RecordWallAudioEngine | null>(null);
@@ -412,21 +408,6 @@ export function RecordWallPage({
       data-rw-playing={isPlaying ? 'true' : 'false'}
       data-rw-compact={layout.compact ? 'true' : 'false'}
     >
-      {/* Subtle viewport-corner page links (keeps the living-room wall 100% pure) */}
-      <nav className="rw-site-nav" aria-label="Site navigation">
-        <button type="button" onClick={onNavigateHome}>
-          HOME
-        </button>
-        <span aria-hidden="true">/</span>
-        <button type="button" onClick={onNavigateBooks}>
-          IDEAL BOOKS
-        </button>
-        <span aria-hidden="true">/</span>
-        <button type="button" onClick={onNavigateFavCam}>
-          FAV CAM
-        </button>
-      </nav>
-
       {/* Fixed 1600×893 design canvas uniformly scaled to cover viewport */}
       <div
         className="rw-canvas"

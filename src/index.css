@@ -498,7 +498,7 @@ html.done #model {
 
 .hud-nav {
   position: fixed;
-  z-index: 20;
+  z-index: 120;
   top: max(12px, calc(18px * var(--k)));
   left: 50%;
   transform: translateX(-50%);
@@ -514,7 +514,7 @@ html.done #model {
   backdrop-filter: blur(8px);
 }
 
-#stage.tier-P .hud-nav {
+.page-deck.tier-P .hud-nav {
   left: auto;
   right: 12px;
   transform: none;
@@ -526,11 +526,11 @@ html.done #model {
   scrollbar-width: none;
 }
 
-#stage.tier-P .hud-nav::-webkit-scrollbar {
+.page-deck.tier-P .hud-nav::-webkit-scrollbar {
   display: none;
 }
 
-#stage.tier-P .hud-nav a {
+.page-deck.tier-P .hud-nav a {
   font-size: clamp(8.5px, 2.3vw, 10.5px);
   letter-spacing: 0.04em;
 }
@@ -718,7 +718,7 @@ html.done #model {
 /* Spec Card */
 #spec {
   position: fixed;
-  z-index: 40;
+  z-index: 130;
   width: min(260px, calc(100vw - 32px));
   background: var(--panel);
   color: var(--panel-fg);
@@ -862,7 +862,7 @@ html.js-anim .hud-nav.rv {
   transform: translateX(-50%);
 }
 
-#stage.tier-P .hud-nav.rv {
+.page-deck.tier-P .hud-nav.rv {
   transform: none;
 }
 
@@ -873,8 +873,8 @@ html.done .hud-nav.rv {
   transition: opacity 900ms cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
-#stage.tier-P .hud-nav.rv.rv-in,
-html.done #stage.tier-P .hud-nav.rv {
+.page-deck.tier-P .hud-nav.rv.rv-in,
+html.done .page-deck.tier-P .hud-nav.rv {
   transform: none;
 }
 
@@ -882,7 +882,7 @@ html.done #stage.tier-P .hud-nav.rv {
 #ld {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 200;
   pointer-events: auto;
   overflow: hidden;
 }
@@ -1046,16 +1046,12 @@ html.done #stage.tier-P .hud-nav.rv {
   will-change: transform;
 }
 
-.page-slide-mons.is-above,
-.page-slide-folio.is-above,
-.page-slide-favcam.is-above {
+.page-slide.is-above {
   transform: translate3d(0, -100%, 0);
   pointer-events: none;
 }
 
-.page-slide-folio.is-below,
-.page-slide-favcam.is-below,
-.page-slide-favsong.is-below {
+.page-slide.is-below {
   transform: translate3d(0, 100%, 0);
   pointer-events: none;
 }
@@ -1616,8 +1612,34 @@ html.done #stage.tier-P .hud-nav.rv {
 .ar-header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
   flex-shrink: 0;
+}
+
+.ar-section-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ar-section-nav a {
+  position: relative;
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(238, 240, 243, 0.82);
+  text-decoration: none;
+  padding: 6px 0;
+  white-space: nowrap;
+  transition: color 180ms var(--out);
+}
+
+.ar-section-nav a:hover,
+.ar-section-nav a:focus-visible {
+  color: var(--ink);
+  outline: none;
 }
 
 .ar-home-pill-mobile {
@@ -3495,14 +3517,11 @@ html.done #stage.tier-P .hud-nav.rv {
   }
 }
 
-/* Responsive (< 860px) */
-@media (max-width: 1060px) {
-  .ar-nav {
+/* Responsive (< 1160px) */
+@media (max-width: 1160px) {
+  .ar-nav,
+  .ar-section-nav {
     display: none;
-  }
-
-  .ar-home-pill-mobile {
-    display: inline-flex;
   }
 
   .ar-catalog-grid {
@@ -3512,13 +3531,14 @@ html.done #stage.tier-P .hud-nav.rv {
 
 @media (max-width: 860px) {
   .ar-header {
-    height: 68px;
+    top: 46px;
+    height: 60px;
     padding: 0 16px;
     gap: 10px;
   }
 
   .ar-header.is-scrolled {
-    height: 62px;
+    height: 54px;
   }
 
   .ar-brand-sub,
@@ -4817,7 +4837,7 @@ html.done #stage.tier-P .hud-nav.rv {
   top: 0;
   left: 0;
   right: 0;
-  padding: 20px 28px 0;
+  padding: 68px 28px 0;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: start;
@@ -5293,7 +5313,7 @@ html.done #stage.tier-P .hud-nav.rv {
 }
 
 .fr-root.is-grid .fr-hero {
-  transform: translate3d(-50%, calc(-47% - 21vh), 0) scale(0.56);
+  transform: translate3d(-50%, calc(-47% - 20vh), 0) scale(0.56);
 }
 
 .fr-root.is-focus .fr-hero {
@@ -6181,24 +6201,14 @@ html.done #stage.tier-P .hud-nav.rv {
 /* ── Phone Breakpoint (< 760px) ──────────────────────────────────────────── */
 @media (max-width: 759px) {
   .fr-topbar {
-    padding: 14px 14px 0;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
+    padding: 56px 14px 0;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
     row-gap: 10px;
   }
 
   .fr-counter,
   .fr-bottom-hint {
-    display: none;
-  }
-
-  .fr-site-nav {
-    font-size: 9px;
-    gap: 5px;
-  }
-
-  .fr-site-nav span:nth-of-type(2),
-  .fr-site-nav button:nth-of-type(3) {
     display: none;
   }
 
